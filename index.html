@@ -80,6 +80,10 @@
       table.print-table th, table.print-table td { border: 1px solid #000; padding: 4px; text-align: center; vertical-align: top; word-wrap: break-word; }
       table.print-table th { background-color: #e0e0e0 !important; font-weight: bold; }
       .page-break { page-break-before: always; break-before: page; display: block; height: 1px; }
+      @page labels-page { size: A4 portrait; margin: 5mm; }
+      .labels-print-page { page: labels-page; }
+      .label-print-sheet { display: flex !important; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 2mm; width: 100%; color: #111827; background: white; font-family: Arial, sans-serif; }
+      .label-print-item { box-sizing: border-box; flex: 0 0 auto; overflow: hidden; break-inside: avoid; page-break-inside: avoid; }
       .signature-block { margin-top: 40px; display: flex; justify-content: space-around; }
       .signature-line { border-top: 1px solid black; width: 40%; text-align: center; padding-top: 5px; }
     }
@@ -171,6 +175,7 @@
 
     const Icon = ({ path, size = 24, className = "" }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>{path}</svg>;
     const Icons = {
+      Tag: (p) => <Icon {...p} path={<><path d="M20.5 13.5 13.5 20.5 3 10V3h7l10.5 10.5Z"/><circle cx="7.5" cy="7.5" r=".75"/></>} />,
       Beaker: (p) => <Icon {...p} path={<><path d="M4.5 3h15"/><path d="M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"/><path d="M6 14h12"/></>} />,
       ClipboardList: (p) => <Icon {...p} path={<><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></>} />,
       Plus: (p) => <Icon {...p} path={<><path d="M5 12h14"/><path d="M12 5v14"/></>} />,
@@ -293,6 +298,7 @@
           case 'army': return <ArmyControlledManager onBack={() => setCurrentView('home')} />;
           case 'notices': return <NoticeBoard onBack={() => setCurrentView('home')} />;
           case 'calendar': return <AdministrativeCalendar onBack={() => setCurrentView('home')} />;
+          case 'labels': return <LabelMaker onBack={() => setCurrentView('home')} />;
           default: return <HomeDashboard onNavigate={setCurrentView} />;
         }
       };
@@ -370,7 +376,7 @@
           <header className="mb-12 text-center mt-12 animate-fade-in-down">
             <div className="inline-flex items-center justify-center p-6 mb-6 bg-blue-600/10 rounded-full ring-1 ring-blue-500/30 shadow-[0_0_60px_rgba(37,99,235,0.15)] backdrop-blur-sm"><Icons.FlaskConical size={64} className="text-blue-400" /></div>
             <h1 className="text-5xl md:text-7xl font-thin tracking-tight text-white mb-2">Laboratório <span className="font-bold text-blue-400 drop-shadow-lg">QGI</span></h1>
-            <p className="text-slate-400 text-xl font-light">Gestão Integrada &bull; <span className="text-emerald-400 font-mono text-sm border border-emerald-500/30 px-2 py-0.5 rounded bg-emerald-500/10 inline-flex items-center gap-1"><Icons.Cloud size={12}/> Sync V33</span></p>
+            <p className="text-slate-400 text-xl font-light">Gestão Integrada &bull; <span className="text-emerald-400 font-mono text-sm border border-emerald-500/30 px-2 py-0.5 rounded bg-emerald-500/10 inline-flex items-center gap-1"><Icons.Cloud size={12}/> Sync V35</span></p>
             {permission !== 'granted' && <button onClick={requestNotifyPermission} className="mt-6 flex items-center justify-center gap-2 mx-auto text-sm bg-slate-800/80 hover:bg-slate-700 border border-slate-700 px-4 py-2 rounded-full text-slate-300 transition-all hover:scale-105"><Icons.Bell size={14} /> Ativar Notificações</button>}
           </header>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl px-4">
@@ -391,10 +397,10 @@
                </div>
             </button>
 
-            <div className="group relative flex flex-col items-center justify-center p-8 h-64 rounded-3xl border-2 border-dashed border-slate-700/50 bg-slate-800/20 backdrop-blur-sm transition-all duration-300 opacity-60 hover:opacity-100 hover:border-slate-500 hover:bg-slate-800/40 cursor-pointer">
-              <div className="bg-slate-700/50 p-4 rounded-full mb-4 transition-transform group-hover:scale-110"><Icons.Plus size={32} className="text-slate-400" /></div>
-              <h3 className="text-xl font-medium text-slate-400">Novo Módulo</h3>
-              <p className="text-sm text-slate-500 mt-2 text-center">Espaço reservado para<br/>expansão futura.</p>
+            <div onClick={() => onNavigate('labels')} className="group relative flex flex-col items-center justify-center p-8 h-64 rounded-3xl border border-cyan-500/30 bg-cyan-500/5 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400 hover:bg-cyan-500/10 cursor-pointer">
+              <div className="bg-slate-700/50 p-4 rounded-full mb-4 transition-transform group-hover:scale-110"><Icons.Tag size={32} className="text-cyan-400" /></div>
+              <h3 className="text-xl font-medium text-white">Etiquetadora</h3>
+              <p className="text-sm text-slate-400 mt-2 text-center">Crie modelos e imprima etiquetas.</p>
             </div>
           </div>
           <footer className="mt-12 text-slate-600 text-sm font-medium flex flex-col items-center gap-4">
@@ -1351,6 +1357,208 @@
       );
     }
 
+    function LabelMaker({ onBack }) {
+      const [templates, setTemplates] = useSyncedState('label_templates', []);
+      const [selectedTemplateId, setSelectedTemplateId] = useState('');
+      const [templateDraft, setTemplateDraft] = useState({ name: 'Etiqueta padrão', container: 'Frasco plástico', widthMm: 50, heightMm: 30, showLogo: true });
+      const [fields, setFields] = useState({ solutionName: '', code: '', expiryDate: '', brand: '', lot: '' });
+      const [copies, setCopies] = useState(1);
+      const [labelQueue, setLabelQueue] = useState([]);
+      const [statusMessage, setStatusMessage] = useState('');
+
+      const selectedTemplate = templates.find(item => item.id === selectedTemplateId);
+      const changeTemplateField = (field, value) => setTemplateDraft(prev => ({ ...prev, [field]: value }));
+      const changeLabelField = (field, value) => setFields(prev => ({ ...prev, [field]: value }));
+
+      const handleContainerChange = (container) => {
+        const presets = {
+          'Frasco plástico': { widthMm: 50, heightMm: 30 },
+          'Frasco de vidro': { widthMm: 45, heightMm: 25 },
+          'Balão volumétrico': { widthMm: 60, heightMm: 40 }
+        };
+        setTemplateDraft(prev => ({ ...prev, container, ...(presets[container] || {}) }));
+      };
+
+      const selectTemplate = (id) => {
+        setSelectedTemplateId(id);
+        const found = templates.find(item => item.id === id);
+        if (found) setTemplateDraft({ ...found });
+        setStatusMessage('');
+      };
+
+      const startNewTemplate = () => {
+        setSelectedTemplateId('');
+        setTemplateDraft({ name: 'Novo modelo', container: 'Frasco plástico', widthMm: 50, heightMm: 30, showLogo: true });
+        setStatusMessage('');
+      };
+
+      const saveTemplate = () => {
+        const widthMm = Number(templateDraft.widthMm);
+        const heightMm = Number(templateDraft.heightMm);
+        if (!templateDraft.name.trim()) { alert('Informe um nome para o modelo.'); return; }
+        if (!Number.isFinite(widthMm) || !Number.isFinite(heightMm) || widthMm < 10 || heightMm < 10 || widthMm > 200 || heightMm > 200) {
+          alert('Informe largura e altura entre 10 e 200 mm.');
+          return;
+        }
+        const exists = templates.some(item => item.id === selectedTemplateId);
+        const id = exists ? selectedTemplateId : `label_${Date.now()}`;
+        const template = { ...templateDraft, id, widthMm, heightMm, showLogo: templateDraft.showLogo !== false };
+        setTemplates(prev => exists ? prev.map(item => item.id === id ? template : item) : [...prev, template]);
+        setSelectedTemplateId(id);
+        setTemplateDraft(template);
+        setStatusMessage(exists ? 'Modelo atualizado.' : 'Modelo salvo.');
+      };
+
+      const deleteTemplate = () => {
+        if (!selectedTemplateId || !confirm('Excluir este modelo de etiqueta?')) return;
+        setTemplates(prev => prev.filter(item => item.id !== selectedTemplateId));
+        setSelectedTemplateId('');
+        setStatusMessage('Modelo excluído.');
+      };
+
+      const addLabel = (event) => {
+        event.preventDefault();
+        const widthMm = Number(templateDraft.widthMm);
+        const heightMm = Number(templateDraft.heightMm);
+        if (!fields.solutionName.trim()) { alert('Informe o nome da solução.'); return; }
+        if (!Number.isFinite(widthMm) || !Number.isFinite(heightMm) || widthMm < 10 || heightMm < 10 || widthMm > 200 || heightMm > 200) {
+          alert('A etiqueta precisa ter largura e altura entre 10 e 200 mm.');
+          return;
+        }
+        const template = { ...templateDraft, widthMm, heightMm, showLogo: templateDraft.showLogo !== false };
+        const label = { id: `label_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, template, ...fields, copies: Math.max(1, Math.min(40, Number(copies) || 1)) };
+        setLabelQueue(prev => [...prev, label]);
+        setFields({ solutionName: '', code: '', expiryDate: '', brand: '', lot: '' });
+        setCopies(1);
+        setStatusMessage('Etiqueta adicionada à folha de impressão.');
+      };
+
+      const previewEntry = { template: templateDraft, ...fields };
+      const LabelCard = ({ entry, printMode = false }) => {
+        const widthMm = Number(entry.template.widthMm) || 50;
+        const heightMm = Number(entry.template.heightMm) || 30;
+        const previewScale = Math.min(3.5, 320 / (widthMm * 3.78), 220 / (heightMm * 3.78));
+        const labelFontMm = Math.max(1.1, Math.min(2.4, Math.min(widthMm / 20, heightMm / 13)));
+        const dateText = entry.expiryDate ? new Date(`${entry.expiryDate}T12:00:00`).toLocaleDateString('pt-BR') : '—';
+        const boxStyle = printMode
+          ? { width: `${widthMm}mm`, height: `${heightMm}mm`, padding: '1.2mm', fontSize: `${labelFontMm}mm` }
+          : { width: `${widthMm * 3.78 * previewScale}px`, height: `${heightMm * 3.78 * previewScale}px`, padding: `${Math.max(3, labelFontMm * 3.78 * previewScale * 0.5)}px`, fontSize: `${labelFontMm * 3.78 * previewScale}px` };
+        return (
+          <article className={printMode ? 'label-print-item' : ''} style={{ ...boxStyle, boxSizing: 'border-box', border: '0.3mm solid #334155', borderRadius: '1mm', color: '#111827', background: '#fff', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', lineHeight: 1.08, fontFamily: 'Arial, sans-serif' }}>
+            {entry.template.showLogo !== false && <img src="./logo.png" alt="Logo SENAI CIMATEC" style={{ display: 'block', maxWidth: '62%', maxHeight: '19%', objectFit: 'contain', alignSelf: 'center' }} />}
+            <div style={{ width: '100%', textAlign: 'center', fontWeight: 800, fontSize: '1.12em', overflowWrap: 'anywhere' }}>{entry.solutionName || 'Nome da solução'}</div>
+            <div style={{ width: '100%', borderTop: '0.2mm solid #94a3b8', paddingTop: '0.7mm', display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: '1mm', rowGap: '0.7mm', overflowWrap: 'anywhere' }}>
+              <span><b>Código:</b> {entry.code || '—'}</span>
+              <span><b>Validade:</b> {dateText}</span>
+              <span><b>Marca:</b> {entry.brand || '—'}</span>
+              <span><b>Lote:</b> {entry.lot || '—'}</span>
+            </div>
+          </article>
+        );
+      };
+
+      const printableLabels = labelQueue.flatMap(label => Array.from({ length: label.copies }, (_, index) => ({ ...label, printKey: `${label.id}_${index}` })));
+
+      return (
+        <div className="min-h-screen bg-slate-900 text-slate-200 p-5 md:p-10">
+          <div className="no-print max-w-7xl mx-auto">
+            <div className="flex items-center gap-4 mb-8">
+              <button onClick={onBack} className="p-2 rounded-full hover:bg-slate-800 transition-colors"><Icons.ArrowLeft size={24} /></button>
+              <div><h2 className="text-3xl font-bold text-white flex items-center gap-3"><Icons.Tag className="text-cyan-400" /> Etiquetadora</h2><p className="text-slate-400 text-sm">Crie modelos e prepare etiquetas para impressão.</p></div>
+            </div>
+
+            <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(300px,0.8fr)] gap-6 items-start">
+              <div className="space-y-6">
+                <section className="bg-slate-800/70 border border-slate-700 rounded-2xl p-5 md:p-6">
+                  <div className="flex flex-wrap items-end gap-3 mb-5">
+                    <label className="flex-1 min-w-56 text-xs text-slate-400">Modelos salvos
+                      <select value={selectedTemplateId} onChange={e => selectTemplate(e.target.value)} className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2.5 text-white text-sm">
+                        <option value="">Configuração atual / modelo novo</option>
+                        {templates.map(item => <option key={item.id} value={item.id}>{item.name} · {item.widthMm} × {item.heightMm} mm</option>)}
+                      </select>
+                    </label>
+                    <button onClick={startNewTemplate} className="px-4 py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm font-medium">Novo modelo</button>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <label className="text-xs text-slate-400">Nome do modelo
+                      <input value={templateDraft.name} onChange={e => changeTemplateField('name', e.target.value)} className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2.5 text-white text-sm" placeholder="Ex.: Frasco 100 mL" />
+                    </label>
+                    <label className="text-xs text-slate-400">Recipiente
+                      <select value={templateDraft.container} onChange={e => handleContainerChange(e.target.value)} className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2.5 text-white text-sm">
+                        <option>Frasco plástico</option><option>Frasco de vidro</option><option>Balão volumétrico</option><option>Outro recipiente</option>
+                      </select>
+                    </label>
+                    <label className="text-xs text-slate-400">Largura (mm)
+                      <input type="number" min="10" max="200" step="1" value={templateDraft.widthMm} onChange={e => changeTemplateField('widthMm', e.target.value)} className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2.5 text-white text-sm" />
+                    </label>
+                    <label className="text-xs text-slate-400">Altura (mm)
+                      <input type="number" min="10" max="200" step="1" value={templateDraft.heightMm} onChange={e => changeTemplateField('heightMm', e.target.value)} className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2.5 text-white text-sm" />
+                    </label>
+                  </div>
+                  <label className="inline-flex items-center gap-2 mt-4 text-sm text-slate-300 cursor-pointer"><input type="checkbox" checked={templateDraft.showLogo !== false} onChange={e => changeTemplateField('showLogo', e.target.checked)} className="accent-cyan-500" /> Incluir logo SENAI CIMATEC</label>
+                  <div className="flex flex-wrap items-center gap-3 mt-5">
+                    <button onClick={saveTemplate} className="px-4 py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm">{selectedTemplate ? 'Atualizar modelo' : 'Salvar modelo'}</button>
+                    {selectedTemplate && <button onClick={deleteTemplate} className="px-4 py-2.5 rounded-lg border border-red-500/40 text-red-300 hover:bg-red-500/10 text-sm">Excluir modelo</button>}
+                    <span className="text-xs text-slate-400">Tamanhos entre 10 e 200 mm. Modelos ficam sincronizados.</span>
+                  </div>
+                  {statusMessage && <p className="mt-3 text-sm text-emerald-300">{statusMessage}</p>}
+                </section>
+
+                <section className="bg-slate-800/70 border border-slate-700 rounded-2xl p-5 md:p-6">
+                  <h3 className="text-xl font-bold text-white mb-4">Dados da etiqueta</h3>
+                  <form onSubmit={addLabel} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <label className="md:col-span-2 text-xs text-slate-400">Nome da solução
+                      <input value={fields.solutionName} onChange={e => changeLabelField('solutionName', e.target.value)} className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2.5 text-white text-sm" placeholder="Ex.: Solução padrão de cloreto" />
+                    </label>
+                    <label className="text-xs text-slate-400">Código
+                      <input value={fields.code} onChange={e => changeLabelField('code', e.target.value)} className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2.5 text-white text-sm" placeholder="Código" />
+                    </label>
+                    <label className="text-xs text-slate-400">Validade
+                      <input type="date" value={fields.expiryDate} onChange={e => changeLabelField('expiryDate', e.target.value)} className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2.5 text-white text-sm" />
+                    </label>
+                    <label className="text-xs text-slate-400">Marca
+                      <input value={fields.brand} onChange={e => changeLabelField('brand', e.target.value)} className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2.5 text-white text-sm" placeholder="Marca" />
+                    </label>
+                    <label className="text-xs text-slate-400">Lote
+                      <input value={fields.lot} onChange={e => changeLabelField('lot', e.target.value)} className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2.5 text-white text-sm" placeholder="Lote" />
+                    </label>
+                    <label className="text-xs text-slate-400">Quantidade de cópias
+                      <input type="number" min="1" max="40" value={copies} onChange={e => setCopies(e.target.value)} className="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2.5 text-white text-sm" />
+                    </label>
+                    <div className="md:col-span-2 flex flex-wrap gap-3 items-center">
+                      <button type="submit" className="px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Adicionar à folha</button>
+                      <span className="text-xs text-slate-400">A prévia respeita o tamanho físico configurado.</span>
+                    </div>
+                  </form>
+                </section>
+
+                <section className="bg-slate-800/70 border border-slate-700 rounded-2xl p-5 md:p-6">
+                  <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
+                    <div><h3 className="text-xl font-bold text-white">Folha de impressão</h3><p className="text-sm text-slate-400">{printableLabels.length} etiqueta(s) · A4</p></div>
+                    <div className="flex gap-2">
+                      <button disabled={!labelQueue.length} onClick={() => window.print()} className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white font-bold flex items-center gap-2"><Icons.Printer size={17} /> Imprimir</button>
+                      <button disabled={!labelQueue.length} onClick={() => setLabelQueue([])} className="px-4 py-2.5 rounded-lg border border-slate-600 text-slate-300 hover:bg-slate-700 disabled:opacity-40">Limpar</button>
+                    </div>
+                  </div>
+                  {labelQueue.length === 0 ? <p className="text-sm text-slate-500">Adicione uma ou mais etiquetas para montar a folha.</p> : <div className="space-y-3">{labelQueue.map(label => <div key={label.id} className="flex items-center justify-between gap-3 rounded-lg bg-slate-900/70 border border-slate-700 px-4 py-3"><div className="min-w-0"><p className="font-semibold text-white truncate">{label.solutionName}</p><p className="text-xs text-slate-400">{label.template.name} · {label.template.widthMm} × {label.template.heightMm} mm · {label.copies} cópia(s)</p></div><button onClick={() => setLabelQueue(prev => prev.filter(item => item.id !== label.id))} aria-label="Remover etiqueta" className="p-2 text-slate-400 hover:text-red-300"><Icons.Trash2 size={18} /></button></div>)}</div>}
+                  <p className="mt-4 text-xs text-slate-500">Na impressão, use escala de 100% e desative cabeçalhos e rodapés para preservar as dimensões.</p>
+                </section>
+              </div>
+
+              <aside className="bg-slate-800/70 border border-slate-700 rounded-2xl p-5 md:p-6 xl:sticky xl:top-6">
+                <div className="flex justify-between items-start gap-3 mb-4"><div><h3 className="text-xl font-bold text-white">Prévia</h3><p className="text-sm text-slate-400">{templateDraft.container} · {templateDraft.widthMm || 0} × {templateDraft.heightMm || 0} mm</p></div><span className="text-xs rounded-full bg-slate-700 px-3 py-1 text-slate-300">{templateDraft.name || 'Modelo'}</span></div>
+                <div className="min-h-64 bg-slate-950/70 border border-slate-700 rounded-xl p-4 flex items-center justify-center overflow-auto"><LabelCard entry={previewEntry} /></div>
+                <p className="mt-4 text-xs text-slate-500">A arte impressa inclui a logo e os campos de nome da solução, código, validade, marca e lote.</p>
+              </aside>
+            </div>
+          </div>
+
+          <div className="print-only labels-print-page label-print-sheet">
+            {printableLabels.map(label => <LabelCard key={label.printKey} entry={label} printMode />)}
+          </div>
+        </div>
+      );
+    }
     const root = ReactDOM.createRoot(document.getElementById('root'));
     root.render(<QGIDashboard />);
   </script>

@@ -1,9 +1,10 @@
-const CACHE_NAME = 'qgi-lab-v34-module-fix';
+const CACHE_NAME = 'qgi-lab-v35-etiquetadora';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './icon.png',
+  './logo.png',
   'https://unpkg.com/react@18/umd/react.development.js',
   'https://unpkg.com/react-dom@18/umd/react-dom.development.js',
   'https://unpkg.com/@babel/standalone/babel.min.js',
