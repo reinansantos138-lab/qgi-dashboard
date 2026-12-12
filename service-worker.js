@@ -1,10 +1,16 @@
-const CACHE_NAME = 'qgi-lab-v35-etiquetadora';
+const CACHE_NAME = 'qgi-lab-v36-team-photos';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './icon.png',
   './logo.png',
+  './staff-photos/glaucia-haack.png',
+  './staff-photos/carolina-valeria.png',
+  './staff-photos/nicoly-lima.png',
+  './staff-photos/reinan-souza.jpg',
+  './staff-photos/victor-luiz.png',
+  './staff-photos/jaqueline-queiroz.png',
   'https://unpkg.com/react@18/umd/react.development.js',
   'https://unpkg.com/react-dom@18/umd/react-dom.development.js',
   'https://unpkg.com/@babel/standalone/babel.min.js',
